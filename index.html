@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5b183d">
+<title>কল্পোর জন্য</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap');
+:root{--rose:#f5a9bd;--pink:#ffdae4;--wine:#541b3c;--cream:#fff8f5;--gold:#f6d58a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#190d19;color:#fff7f8;font-family:'Hind Siliguri',sans-serif;overflow-x:hidden}
+button{font:inherit}
+#stars,.petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.65;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{50%{opacity:.12;transform:scale(.5)}}
+.petal{position:absolute;top:-10vh;color:#ffb7cb;font-size:18px;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(90px,115vh,0) rotate(540deg);opacity:.05}}
+main{position:relative;z-index:1}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:90px 22px 70px;position:relative;background:radial-gradient(ellipse at 50% 35%,#78334f 0%,#39172f 42%,#190d19 78%)}
+.hero:after{content:"";position:absolute;inset:18px;border:1px solid #f5c8d455;border-radius:28px;pointer-events:none}
+.eyebrow{letter-spacing:4px;color:#ffd8e3;font-size:.85rem}
+.hero h1{font-family:'Noto Serif Bengali',serif;font-size:clamp(3rem,10vw,7rem);line-height:1.2;margin:18px 0 8px;color:#ffe4eb;text-shadow:0 0 35px #ff9fbe88}
+.hero .nickname{font-size:clamp(1.3rem,4vw,2rem);color:var(--gold);margin:0 0 22px}
+.hero p{max-width:690px;margin:0 auto;color:#ffeaf0;font-size:clamp(1.05rem,2.6vw,1.35rem);line-height:2}
+.heart{font-size:42px;display:inline-block;animation:heartbeat 1.5s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.scroll{margin-top:36px;color:#ffd8e3;font-size:.95rem;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+.music{position:fixed;right:18px;top:18px;z-index:10;border:1px solid #ffc9d877;background:#421d35dd;color:white;border-radius:30px;padding:10px 16px;backdrop-filter:blur(10px);cursor:pointer;box-shadow:0 8px 30px #0005}
+.music:hover{background:#713450}
+section{padding:90px 22px;position:relative}
+.wrap{max-width:1000px;margin:auto}
+.section-title{text-align:center;font-family:'Noto Serif Bengali',serif;font-size:clamp(2rem,5vw,3.4rem);color:#ffdbe5;margin:0 0 12px}
+.section-sub{text-align:center;color:#e9b9ca;margin:0 auto 42px;max-width:680px;line-height:1.9}
+.card{background:linear-gradient(145deg,#51263fdd,#2a1729ee);border:1px solid #f3b7ce44;border-radius:25px;padding:clamp(24px,5vw,48px);box-shadow:0 20px 60px #0003;line-height:2;font-size:1.12rem}
+.card p{margin:0 0 18px}.card p:last-child{margin-bottom:0}
+.intro{background:linear-gradient(180deg,#190d19,#281326)}
+.glow{color:#ffd2df;text-shadow:0 0 15px #ff8db4}
+.gallery{background:linear-gradient(180deg,#281326,#1d1020)}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.photo{min-height:300px;border-radius:22px;overflow:hidden;position:relative;border:1px solid #f4c0d355;background:linear-gradient(145deg,#78445d,#291626);box-shadow:0 16px 35px #0005}
+.photo img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block;transition:transform .7s}
+.photo:hover img{transform:scale(1.07)}
+.photo span{position:absolute;inset:auto 0 0;padding:45px 18px 16px;background:linear-gradient(transparent,#160b18dd);font-size:1rem}
+.photo.placeholder{display:grid;place-items:center;text-align:center;padding:25px;color:#ffe0e9}
+.photo.placeholder b{font-size:3rem;display:block}
+.qualities{background:linear-gradient(180deg,#1d1020,#30172b)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.quality{padding:26px;border-radius:22px;background:#4a233bdd;border:1px solid #f2b6cb44;line-height:1.9}
+.quality .symbol{font-size:2rem}.quality h3{font-family:'Noto Serif Bengali',serif;color:#ffcfdd;font-size:1.35rem;margin:8px 0}
+.letter{background:radial-gradient(ellipse at 50% 30%,#71324e,#271326 70%)}
+.letter .card{background:#fff7f2;color:#54243c;border:1px solid #f8d4dc;box-shadow:0 20px 70px #0005}
+.letter .card p{line-height:2.15}
+.signature{text-align:right;font-family:'Noto Serif Bengali',serif;font-size:1.4rem;color:#8d3658;margin-top:25px}
+.promise{background:#190d19;text-align:center}
+.promise .card{max-width:760px;margin:auto}
+.final{font-family:'Noto Serif Bengali',serif;color:#ffccdc;font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.8;margin:30px auto 0;max-width:780px}
+footer{text-align:center;padding:28px 16px 45px;color:#c995aa;position:relative;z-index:1}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .9s,transform .9s}.reveal.show{opacity:1;transform:none}
+@media(max-width:700px){.photos{grid-template-columns:1fr 1fr}.photo,.photo img{min-height:230px}.grid{grid-template-columns:1fr}section{padding:68px 17px}.music{top:12px;right:12px;font-size:.9rem}}
+@media(max-width:420px){.photos{grid-template-columns:1fr}.photo,.photo img{min-height:330px}}
+
+/* Surprise envelope and confession */
+.envelope-section{background:radial-gradient(ellipse at 50% 35%,#6b2c4a,#241123 72%);text-align:center;overflow:hidden}
+.envelope-wrap{max-width:760px;margin:auto}
+.envelope-intro{color:#f5c7d6;line-height:1.9;max-width:600px;margin:0 auto 32px}
+.envelope{position:relative;width:min(300px,82vw);height:190px;margin:42px auto 28px;cursor:pointer;filter:drop-shadow(0 18px 25px #0006);perspective:900px}
+.envelope-back{position:absolute;inset:0;background:#e9a9bd;border-radius:9px}
+.envelope-front{position:absolute;inset:0;background:linear-gradient(145deg,#f8c7d4,#d982a2);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:9px;z-index:3}
+.envelope-flap{position:absolute;inset:0;background:linear-gradient(145deg,#ffdae4,#e99ab3);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .85s ease;z-index:4}
+.envelope-seal{position:absolute;z-index:5;left:50%;top:53%;transform:translate(-50%,-50%);font-size:38px;color:#8e3157;text-shadow:0 2px 4px #fff8;transition:opacity .3s}
+.envelope-paper{position:absolute;z-index:2;left:8%;width:84%;height:155px;bottom:12px;background:#fff8f3;color:#71334f;border-radius:7px;padding:20px 13px;display:grid;place-items:center;font-family:'Noto Serif Bengali',serif;font-size:1.1rem;line-height:1.7;transition:transform 1s ease .35s;box-shadow:0 4px 15px #0002}
+.envelope.open .envelope-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .envelope-paper{transform:translateY(-115px)}
+.envelope.open .envelope-seal{opacity:0}
+.envelope-hint{color:#ffe0e9;font-size:.95rem}
+.confession{display:none;max-width:760px;margin:45px auto 0;text-align:left;animation:confessIn 1.2s ease both}
+.confession.visible{display:block}
+@keyframes confessIn{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+.confession .card{background:#fff8f3;color:#54243c;border-color:#f8d4dc}
+.confession .card p{line-height:2.1}
+.confession .signature{color:#8d3658}
+@media(prefers-reduced-motion:reduce){.envelope-flap,.envelope-paper{transition:none} .confession{animation:none}}
+
+</style>
+</head>
+<body>
+<div id="stars"></div><div class="petals" id="petals"></div>
+<button class="music" id="musicBtn" type="button">♫ গান চালু করো</button>
+<audio id="bgMusic" loop preload="auto"><source src="song.mp3" type="audio/mpeg"></audio>
+<main>
+<header class="hero">
+  <div>
+    <div class="eyebrow">একটা ছোট্ট ওয়েবসাইট, অনেকখানি অনুভূতি</div>
+    <div class="heart">♡</div>
+    <h1>প্রিয় কল্পো</h1>
+    <div class="nickname">আমার রাপুনজেল ✨</div>
+    <p>কিছু মানুষকে নিয়ে খুব বেশি কিছু বলার থাকে, অথচ ঠিক কীভাবে শুরু করতে হয়—তা খুঁজে পাওয়া যায় না। তোমাকে নিয়ে আমার কথাগুলোও ঠিক তেমন। তাই আজ শব্দগুলোকে একটু সাজিয়ে, এই ছোট্ট জায়গাটুকু শুধু তোমার জন্য বানালাম।</p>
+    <div class="scroll">ধীরে ধীরে নিচে এসো ↓</div>
+  </div>
+</header>
+
+<section class="intro">
+ <div class="wrap reveal">
+  <h2 class="section-title">তোমাকে নিয়ে কিছু কথা</h2>
+  <p class="section-sub">যে কথাগুলো হয়তো সামনাসামনি বলা হয়ে ওঠে না।</p>
+  <div class="card">
+   <p>কল্পো, জানো—কিছু মানুষের সৌন্দর্য শুধু চোখে দেখা যায় না; তাদের উপস্থিতি, কথা বলার ধরন, ছোট ছোট আচরণ—সবকিছুর মধ্যে ছড়িয়ে থাকে। তুমি আমার কাছে ঠিক তেমনই একজন। তোমাকে দেখলে ভালো লাগে, কিন্তু শুধু তোমার চেহারার জন্য নয়; তোমার ভেতরের মানুষটার জন্যও তোমাকে আলাদা করে ভালো লাগে।</p>
+   <p>তোমার হাসিটা যেন খুব সাধারণ একটা মুহূর্তকেও সুন্দর করে দিতে পারে। তোমার চোখে এমন এক মায়া আছে, যেটা নিয়ে অনেকক্ষণ তাকিয়ে থাকা যায়—কোনো কারণ ছাড়াই। তোমার মুখের কোমলতা, তোমার স্বাভাবিক ভঙ্গি, তোমার নিজস্ব স্টাইল—সব মিলিয়ে তোমার মধ্যে একটা আলাদা সৌন্দর্য আছে। এমন সৌন্দর্য, যেটাকে জোর করে ব্যাখ্যা করতে হয় না; অনুভব করলেই বোঝা যায়।</p>
+   <p>তবে একটা কথা—তোমার সৌন্দর্যকে শুধু বাহ্যিক কিছু দিয়ে মাপতে চাই না। কারণ আমার চোখে সবচেয়ে সুন্দর সেই মানুষ, যার মনটাও সুন্দর। আর তোমার মধ্যে সেই সুন্দর মনটার ছাপ আমি দেখতে পাই।</p>
+  </div>
+ </div>
+</section>
+
+<section class="gallery">
+ <div class="wrap reveal">
+  <h2 class="section-title">আমার চোখে তুমি</h2>
+  <p class="section-sub">এখানে তোমার পছন্দের সুন্দর ছবিগুলো যোগ করে দিও। প্রতিটি ছবির সঙ্গে জুড়ে থাকবে আলাদা একটা স্মৃতি।</p>
+  <div class="photos">
+   <div class="photo"><img src="photo01.jpg" alt="কল্পোর ছবি 1" loading="lazy"><span>সবুজ শাড়িতে তোমার মায়াবী উপস্থিতি ♡</span></div>
+   <div class="photo"><img src="photo02.jpg" alt="কল্পোর ছবি 2" loading="lazy"><span>বেগুনি রঙে এক টুকরো কোমলতা</span></div>
+   <div class="photo"><img src="photo03.jpg" alt="কল্পোর ছবি 3" loading="lazy"><span>সেতুর পাশে নীলের এক সুন্দর গল্প</span></div>
+   <div class="photo"><img src="photo04.jpg" alt="কল্পোর ছবি 4" loading="lazy"><span>সাদার মাঝে লুকানো মিষ্টি হাসি</span></div>
+   <div class="photo"><img src="photo05.jpg" alt="কল্পোর ছবি 5" loading="lazy"><span>আড়াল থেকে উঁকি দেওয়া সেই মায়া</span></div>
+   <div class="photo"><img src="photo06.jpg" alt="কল্পোর ছবি 6" loading="lazy"><span>তোমার নিজস্ব সাজ, তোমার নিজস্ব সৌন্দর্য</span></div>
+   <div class="photo"><img src="photo07.jpg" alt="কল্পোর ছবি 7" loading="lazy"><span>ঐতিহ্যের সাজে অপূর্ব তুমি</span></div>
+   <div class="photo"><img src="photo08.jpg" alt="কল্পোর ছবি 8" loading="lazy"><span>ফুলের পাশে তোমার মিষ্টি মুহূর্ত</span></div>
+   <div class="photo"><img src="photo09.jpg" alt="কল্পোর ছবি 9" loading="lazy"><span>নীল-সবুজে প্রকৃতির সঙ্গে তোমার মিতালি</span></div>
+   <div class="photo"><img src="photo10.jpg" alt="কল্পোর ছবি 10" loading="lazy"><span>সূর্যাস্তের আলোয় আরও মায়াময়</span></div>
+   <div class="photo"><img src="photo11.jpg" alt="কল্পোর ছবি 11" loading="lazy"><span>কাশফুলের পাশে নরম বিকেলের গল্প</span></div>
+   <div class="photo"><img src="photo12.jpg" alt="কল্পোর ছবি 12" loading="lazy"><span>লাল পোশাকে এক টুকরো উজ্জ্বলতা</span></div>
+   <div class="photo"><img src="photo13.jpg" alt="কল্পোর ছবি 13" loading="lazy"><span>সাদা-লালের সরল সৌন্দর্য</span></div>
+   <div class="photo"><img src="photo14.jpg" alt="কল্পোর ছবি 14" loading="lazy"><span>সবুজের মাঝে শান্ত এক মুহূর্ত</span></div>
+   <div class="photo"><img src="photo15.jpg" alt="কল্পোর ছবি 15" loading="lazy"><span>আলোর সাজে তোমার মায়াভরা চাহনি</span></div>
+   <div class="photo"><img src="photo16.jpg" alt="কল্পোর ছবি 16" loading="lazy"><span>নীল শাড়িতে নীল আকাশের ছোঁয়া</span></div>
+   <div class="photo"><img src="photo17.jpg" alt="কল্পোর ছবি 17" loading="lazy"><span>শীতের সকালে লাল রঙের উষ্ণতা</span></div>
+   <div class="photo"><img src="photo18.jpg" alt="কল্পোর ছবি 18" loading="lazy"><span>প্রকৃতির পাশে তোমার নিজস্ব ভঙ্গি</span></div>
+   <div class="photo"><img src="photo19.jpg" alt="কল্পোর ছবি 19" loading="lazy"><span>সবুজের ছায়ায় মিষ্টি এক উপস্থিতি</span></div>
+   <div class="photo"><img src="photo20.jpg" alt="কল্পোর ছবি 20" loading="lazy"><span>সন্ধ্যার আলোয় নীলের মায়া</span></div>
+   <div class="photo"><img src="photo21.jpg" alt="কল্পোর ছবি 21" loading="lazy"><span>সাদার সঙ্গে গোলাপের কোমল গল্প</span></div>
+   <div class="photo"><img src="photo22.jpg" alt="কল্পোর ছবি 22" loading="lazy"><span>তোমার হাসিতে থেমে থাকা এক মুহূর্ত</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="qualities">
+ <div class="wrap reveal">
+  <h2 class="section-title">তোমার যে দিকগুলো সবচেয়ে সুন্দর</h2>
+  <p class="section-sub">শুধু তোমার রূপ নয়—তোমার ব্যক্তিত্বের প্রতিটি সুন্দর দিকও আমার চোখে পড়ে।</p>
+  <div class="grid">
+   <article class="quality"><div class="symbol">🌷</div><h3>তোমার সুন্দর মন</h3><p>তোমার ভেতরের কোমলতা আর মানুষের প্রতি মমতা তোমাকে আরও সুন্দর করে তোলে। কারও অনুভূতিকে গুরুত্ব দেওয়া, ছোট ছোট বিষয়ে যত্নশীল হওয়া—এসব গুণ খুব মূল্যবান। তোমার এই সুন্দর মনটা যেন সবসময় এমনই থাকে।</p></article>
+   <article class="quality"><div class="symbol">🦋</div><h3>তোমার ব্যবহার</h3><p>তোমার কথা বলার ধরন, মানুষের সঙ্গে মিশতে পারা, আর স্বাভাবিক আচরণের মধ্যে একটা মিষ্টি ব্যাপার আছে। তুমি যখন নিজের মতো করে কথা বলো, তখন তোমার ব্যক্তিত্বটা আরও স্পষ্ট হয়ে ওঠে। এই সহজ-সাবলীল স্বভাবটাই ভীষণ ভালো লাগে।</p></article>
+   <article class="quality"><div class="symbol">🌙</div><h3>তোমার ব্যক্তিত্ব</h3><p>তোমার মধ্যে একটা নিজস্বতা আছে। তুমি যেমন, ঠিক তেমনভাবেই সুন্দর। অন্য কারও মতো হওয়ার প্রয়োজন তোমার নেই। তোমার চিন্তা, তোমার পছন্দ, তোমার অভিব্যক্তি—সবকিছু মিলিয়েই তুমি অনন্য।</p></article>
+   <article class="quality"><div class="symbol">💗</div><h3>তোমার মায়া</h3><p>কিছু মানুষের উপস্থিতি মনকে শান্ত করে। তাদের সঙ্গে কথা বললে দিনটা একটু ভালো লাগে। তোমার মধ্যে সেই মায়াময় ব্যাপারটা আছে। হয়তো তুমি নিজেও বুঝতে পারো না, কিন্তু তোমার ছোট্ট একটা ভালো ব্যবহারও কারও মনে অনেকক্ষণ থেকে যেতে পারে।</p></article>
+   <article class="quality"><div class="symbol">☀️</div><h3>তোমার হাসি</h3><p>তোমার হাসির প্রশংসা আলাদা করে করতেই হয়। হাসিটা শুধু সুন্দর নয়, তার মধ্যে একটা প্রাণবন্ত ব্যাপার আছে। তোমাকে হাসতে দেখলে মনে হয়, পৃথিবীর ব্যস্ততার মাঝেও কিছু মুহূর্ত একদম সহজ আর সুন্দর হতে পারে।</p></article>
+   <article class="quality"><div class="symbol">🌼</div><h3>তোমার সরলতা</h3><p>তোমার স্বাভাবিক থাকা, অযথা অভিনয় না করা, নিজের মতো করে চলা—এসবের মধ্যেই তোমার সৌন্দর্য। তুমি নিজেকে বদলে অন্য কারও পছন্দের মানুষ হওয়ার চেষ্টা কোরো না। তোমার নিজের মতো থাকাটাই সবচেয়ে সুন্দর।</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="letter">
+ <div class="wrap reveal">
+  <h2 class="section-title">তোমার জন্য আমার মনের কিছু কথা</h2>
+  <p class="section-sub">একটু সময় নিয়ে পড়ো। প্রতিটি বাক্য মন থেকে লেখা।</p>
+  <div class="card">
+   <p>প্রিয় কল্পো,</p>
+   <p>তোমাকে ভালো লাগার অনুভূতিটা ঠিক কবে থেকে তৈরি হয়েছে, সেটা হয়তো নির্দিষ্ট করে বলতে পারব না। তবে এটুকু জানি, তোমাকে নিয়ে ভাবলে মনটা অকারণেই ভালো হয়ে যায়। তোমার সঙ্গে কথা হলে সময়টা একটু দ্রুত চলে যায়, আর কথা না হলে কখনো কখনো মনে হয়—আরেকটু কথা বলা যেত!</p>
+   <p>তোমার সৌন্দর্যের কথা বলতে গেলে অনেক কিছুই বলা যায়। তোমার মুখের মিষ্টতা, চোখের মায়া, হাসির কোমলতা—সবকিছুই সুন্দর। কিন্তু আমার কাছে তোমার সবচেয়ে আকর্ষণীয় দিক হলো তোমার ভেতরের মানুষটা। তোমার ভালো ব্যবহার, তোমার আন্তরিকতা, তোমার দয়ালু মন—এসবই তোমাকে আমার চোখে আরও বেশি বিশেষ করে তোলে।</p>
+   <p>আমি তোমাকে কোনো কল্পনার নিখুঁত মানুষ হিসেবে দেখি না। তোমারও নিশ্চয়ই মন খারাপ হয়, ভুল হয়, খারাপ দিন আসে, নিজের মতো করে লড়াই করতে হয়। আর ঠিক এই বাস্তব মানুষটাকেই সম্মান করি। তোমার ভালো দিকগুলোর পাশাপাশি তোমার নিজের মতো থাকার অধিকারটাকেও আমি সম্মান করি।</p>
+   <p>তোমাকে নিয়ে আমার অনুভূতি প্রকাশ করার জন্য এই ওয়েবসাইটটা বানালাম। জানি, কয়েকটা লেখা বা কিছু ছবি দিয়ে মনের সব কথা বোঝানো যায় না। তবু চেয়েছি, তুমি যেন একবার হলেও বুঝতে পারো—কেউ একজন তোমার সৌন্দর্য দেখে মুগ্ধ হয়, তোমার মনকে মূল্য দেয়, আর তোমার ভালো থাকাটাকে সত্যিই গুরুত্বপূর্ণ মনে করে।</p>
+   <p>তোমার কাছ থেকে কোনো উত্তর আদায় করার জন্য এসব নয়। তোমার অনুভূতি, সিদ্ধান্ত আর স্বাচ্ছন্দ্য—সবকিছুর প্রতি আমার সম্মান থাকবে। শুধু নিজের মনের কথাটা সুন্দরভাবে তোমাকে জানাতে চেয়েছি।</p>
+   <p>ভালো থেকো, নিজের যত্ন নিও, আর তোমার সেই সুন্দর হাসিটা ধরে রেখো।</p>
+   <div class="signature">ইতি,<br>তোমাকে মুগ্ধ চোখে দেখা একজন ♡</div>
+  </div>
+ </div>
+</section>
+
+
+<section class="envelope-section" id="surprise">
+ <div class="envelope-wrap reveal">
+  <h2 class="section-title">তোমার জন্য ছোট্ট একটি সারপ্রাইজ</h2>
+  <p class="envelope-intro">কল্পো, এতক্ষণ অনেক কথা বললাম। এবার তোমার জন্য রাখা আছে ছোট্ট একটি চিঠি। খামটা খুলে দেখবে?</p>
+  <div class="envelope" id="loveEnvelope" role="button" tabindex="0" aria-label="ভালোবাসার চিঠির খাম খুলুন">
+   <div class="envelope-back"></div>
+   <div class="envelope-paper">প্রিয় রাপুনজেল,<br>তোমাকে কিছু কথা বলার আছে… ♡</div>
+   <div class="envelope-flap"></div>
+   <div class="envelope-front"></div>
+   <div class="envelope-seal">♥</div>
+  </div>
+  <div class="envelope-hint" id="envelopeHint">খামটি খুলতে আলতো করে স্পর্শ করো ♡</div>
+  <div class="confession" id="confession">
+   <h2 class="section-title">এবার মনের কথাটা বলি</h2>
+   <div class="card">
+    <p>কল্পো, তোমাকে আমার ভালো লাগে। শুধু তোমার সুন্দর চেহারা বা মিষ্টি হাসির জন্য নয়—তোমার ব্যবহার, তোমার ব্যক্তিত্ব, তোমার দয়ালু মন আর তোমার ভেতরের মানুষটার জন্যও। তোমার সঙ্গে কথা বলতে ভালো লাগে, তোমার কথা ভাবতে ভালো লাগে, আর তোমার ভালো থাকাটা আমার কাছে সত্যিই গুরুত্বপূর্ণ।</p>
+    <p>অনেক সময় মনের কথা মুখে বলা কঠিন হয়ে যায়। তাই এই ছোট্ট ওয়েবসাইটের মাধ্যমে জানাতে চাইলাম—তুমি আমার কাছে বিশেষ একজন। তোমাকে নিয়ে আমার অনুভূতিটা সত্যি, আন্তরিক এবং সম্মানপূর্ণ।</p>
+    <p>আমি জানি, অনুভূতি দুজনেরই হতে হয়; তাই তোমার ওপর কোনো চাপ বা তাড়াহুড়ো নেই। তুমি যা অনুভব করো, সেটাই আমার কাছে গুরুত্বপূর্ণ। শুধু চেয়েছি, আমার মনের এই সুন্দর কথাগুলো তোমার জানা থাকুক।</p>
+    <p>তোমার দিনগুলো সুন্দর হোক, তোমার স্বপ্নগুলো পূরণ হোক, আর তোমার মুখে হাসি থাকুক—এই কামনাই করি।</p>
+    <div class="signature">অনেক মায়া ও ভালো লাগা নিয়ে,<br>তোমার জন্য এই ওয়েবসাইট বানানো মানুষটি ♡</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="promise">
+ <div class="wrap reveal">
+  <h2 class="section-title">একটা ছোট্ট কথা</h2>
+  <div class="card">
+   <p>তোমাকে ভালো লাগা মানে তোমার ওপর কোনো প্রত্যাশা চাপিয়ে দেওয়া নয়। তোমার স্বপ্নগুলো পূরণ হোক, তুমি নিজের মতো করে এগিয়ে যাও, জীবনে অনেক আনন্দ পাও—এটাই চাই। কখনো যদি আমার অনুভূতির জায়গাটুকু তোমার মনেও একটু জায়গা পায়, সেটি হবে আমার জন্য ভীষণ সুন্দর এক প্রাপ্তি। আর যদি না-ও হয়, তবুও তোমার প্রতি সম্মান আর শুভকামনা থাকবে।</p>
+  </div>
+  <div class="final">“তুমি সুন্দর—শুধু দেখতে নয়,<br>তোমার মন, তোমার মায়া, তোমার পুরো মানুষটা।”</div>
+  <div class="heart" style="margin-top:24px">♡</div>
+ </div>
+</section>
+</main>
+<footer>শুধু তোমার জন্য বানানো, অনেকখানি মায়া দিয়ে।<br>© কল্পো — আমার রাপুনজেল</footer>
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<75;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=(2+Math.random()*4)+'s';stars.appendChild(s)}
+const petals=document.getElementById('petals');
+for(let i=0;i<24;i++){const p=document.createElement('i');p.className='petal';p.textContent=['♡','✿','♥'][i%3];p.style.left=Math.random()*100+'%';p.style.animationDuration=(9+Math.random()*13)+'s';p.style.animationDelay=(-Math.random()*20)+'s';p.style.fontSize=(12+Math.random()*15)+'px';petals.appendChild(p)}
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+const envelope=document.getElementById('loveEnvelope');
+const confession=document.getElementById('confession');
+const hint=document.getElementById('envelopeHint');
+function openLoveLetter(){
+ if(envelope.classList.contains('open')) return;
+ envelope.classList.add('open');
+ hint.textContent='তোমার জন্য লেখা কথাগুলো… ♡';
+ // খাম খোলার সঙ্গে সঙ্গেই ব্যাকগ্রাউন্ড গান শুরু হবে।
+ audio.volume = 0.65;
+ audio.play().then(()=>{
+   btn.textContent='Ⅱ গান থামাও';
+ }).catch(()=>{
+   hint.textContent='চিঠি খুলেছে ♡ গান চালাতে উপরের বাটনে চাপ দাও।';
+ });
+ window.setTimeout(()=>{
+  confession.classList.add('visible');
+  confession.scrollIntoView({behavior:'smooth',block:'center'});
+ },850);
+}
+envelope.addEventListener('click',openLoveLetter);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLoveLetter();}});
+
+const audio=document.getElementById('bgMusic'),btn=document.getElementById('musicBtn');
+btn.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();btn.textContent='Ⅱ গান থামাও'}catch(e){btn.textContent='song.mp3 ফাইলটি যোগ করো'}}else{audio.pause();btn.textContent='♫ গান চালু করো'}});
+</script>
+</body>
+</html>
